@@ -369,25 +369,20 @@ body {
       <h3>My Program</h3>
       <p>Today's exercises</p>
     </div>
+    <div class="nav-card" onclick="showPage('muktha')">
+      <span class="nav-icon">&#128103;</span>
+      <h3>Muktha's Exercises</h3>
+      <p>Her daily and rotation</p>
+    </div>
     <div class="nav-card" onclick="showPage('program'); showProgramTab('progress')">
       <span class="nav-icon">&#128202;</span>
-      <h3>My Progress</h3>
-      <p>Consistency &amp; logs</p>
-    </div>
-    <div class="nav-card" onclick="showPage('goals')">
-      <span class="nav-icon">&#127919;</span>
-      <h3>Goals</h3>
-      <p>Your why</p>
+      <h3>Progress</h3>
+      <p>Your logs</p>
     </div>
     <div class="nav-card" onclick="showPage('precautions')">
       <span class="nav-icon" style="color:var(--gold)">&#9888;&#65038;</span>
       <h3>Precautions</h3>
       <p>Stay safe</p>
-    </div>
-    <div class="nav-card" onclick="showPage('muktha')">
-      <span class="nav-icon">&#128103;</span>
-      <h3>Muktha's Exercises</h3>
-      <p>Her daily and rotation</p>
     </div>
   </div>
   <p class="proprietary-line">
@@ -511,10 +506,9 @@ body {
 <!-- ==================== BOTTOM NAV ==================== -->
 <div class="bottom-nav" id="bottom-nav" style="display:none;">
   <button class="bottom-nav-btn" onclick="showPage('program'); showProgramTab('today')"><span class="nav-ico">&#127947;</span><span class="nav-lbl">Today</span></button>
-  <button class="bottom-nav-btn" onclick="showPage('program'); showProgramTab('progress')"><span class="nav-ico">&#128202;</span><span class="nav-lbl">Progress</span></button>
-  <button class="bottom-nav-btn" onclick="showPage('goals')"><span class="nav-ico">&#127919;</span><span class="nav-lbl">Goals</span></button>
-  <button class="bottom-nav-btn" onclick="showPage('precautions')"><span class="nav-ico" style="color:var(--gold)">&#9888;&#65038;</span><span class="nav-lbl">Safety</span></button>
   <button class="bottom-nav-btn" onclick="showPage('muktha')"><span class="nav-ico">&#128103;</span><span class="nav-lbl">Muktha</span></button>
+  <button class="bottom-nav-btn" onclick="showPage('program'); showProgramTab('progress')"><span class="nav-ico">&#128202;</span><span class="nav-lbl">Progress</span></button>
+  <button class="bottom-nav-btn" onclick="showPage('precautions')"><span class="nav-ico" style="color:var(--gold)">&#9888;&#65038;</span><span class="nav-lbl">Safety</span></button>
   <button class="bottom-nav-btn" onclick="showHome()"><span class="nav-ico">&#127968;</span><span class="nav-lbl">Home</span></button>
 </div>
 
