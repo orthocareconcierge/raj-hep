@@ -384,6 +384,11 @@ body {
       <h3>Precautions</h3>
       <p>Stay safe</p>
     </div>
+    <div class="nav-card" onclick="showPage('muktha')">
+      <span class="nav-icon">&#128103;</span>
+      <h3>Muktha's Exercises</h3>
+      <p>Her daily and rotation</p>
+    </div>
   </div>
   <p class="proprietary-line">
     &copy; OrthoCare Concierge LLC | Kelly Davis<br>
@@ -445,6 +450,25 @@ body {
 </div>
 
 <!-- ==================== PRECAUTIONS ==================== -->
+<!-- ==================== MUKTHA ==================== -->
+<div id="page-muktha" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="showHome()">&#8592; Home</button>
+    <h2>Muktha's Exercises</h2>
+    <p class="page-sub">Raj's daughter</p>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Daily &mdash; Complete All</div>
+    <div class="card card-gold intro-card"><p id="mdaily-intro"></p></div>
+    <div class="prog-pill" id="mdaily-progress">0 of 0 done today</div>
+    <div id="mdaily-list"></div>
+    <div class="section-label" style="margin-top:28px;">Rotation</div>
+    <div class="card card-gold intro-card"><p id="mpool-intro"></p></div>
+    <div class="prog-pill" id="mpool-progress">0 of 0 done</div>
+    <div id="mpool-list"></div>
+  </div>
+</div>
+
 <div id="page-precautions" class="page">
   <div class="page-header">
     <button class="back-btn" onclick="showHome()">&#8592; Home</button>
@@ -490,6 +514,7 @@ body {
   <button class="bottom-nav-btn" onclick="showPage('program'); showProgramTab('progress')"><span class="nav-ico">&#128202;</span><span class="nav-lbl">Progress</span></button>
   <button class="bottom-nav-btn" onclick="showPage('goals')"><span class="nav-ico">&#127919;</span><span class="nav-lbl">Goals</span></button>
   <button class="bottom-nav-btn" onclick="showPage('precautions')"><span class="nav-ico" style="color:var(--gold)">&#9888;&#65038;</span><span class="nav-lbl">Safety</span></button>
+  <button class="bottom-nav-btn" onclick="showPage('muktha')"><span class="nav-ico">&#128103;</span><span class="nav-lbl">Muktha</span></button>
   <button class="bottom-nav-btn" onclick="showHome()"><span class="nav-ico">&#127968;</span><span class="nav-lbl">Home</span></button>
 </div>
 
@@ -626,6 +651,7 @@ function showPage(id) {
   if (id === 'program') renderToday();
   if (id === 'goals') renderGoals();
   if (id === 'precautions') renderPrecautions();
+  if (id === 'muktha') renderMuktha();
   if (id === 'report') renderReport();
   window.scrollTo(0, 0);
 }
@@ -638,10 +664,32 @@ function showProgramTab(tab) {
   if (tab === 'progress') renderProgress();
 }
 
+// --- MUKTHA (Raj's daughter, separate tab) ---------------------------
+const mdailyIntro = 'Muktha\'s daily exercises. Check each one off as she finishes it today.';
+const mpoolIntro = 'Muktha\'s rotation exercises. Add these into her routine.';
+const mukthaDaily = [
+  { name: 'Posture Openers', rx: '5 sec holds · 5 reps · hourly', log: false, video: 'posture-openers.mp4',
+    cues: ['Stand tall with your arms relaxed by your sides.', 'Rotate your palms outward so they face forward.', 'Squeeze your shoulder blades back and down, then hold for 5 seconds.'] },
+  { name: 'ER Pull Outs', rx: '12 to 15 reps · 2 sets', log: false, video: 'er-pull-outs.mp4',
+    cues: ['Hold a band in front of you with your elbows tucked at your sides, forearms pointing forward.', 'Rotate your forearms outward against the band, squeezing the shoulder blades, then return with control.', 'Keep your elbows pinned at your sides and your shoulders down. Do not shrug.'] },
+  { name: 'Thoracic Extension', rx: '8 to 10 reps · 2 to 3 levels', log: false, video: 'thoracic-extension.mp4',
+    cues: ['Lie on your back with a foam roller across your upper back, running side to side, knees bent and feet flat.', 'Support your head with your hands and keep your elbows in toward each other.', 'Gently arch back over the roller, letting your upper back extend, then come back up.', 'Keep your ribs down and do not arch from your low back. The movement comes from the upper and mid back.', 'You can also do this seated, extending your upper back over the top of a chair back.'] }
+];
+const mukthaPool = [
+  { name: 'Sidelying Hip Abduction', rx: '12 to 15 reps · 2 sets · each side', log: false, video: 'sidelying-leg-lift.mp4',
+    cues: ['Lie on your side in a straight line, bottom knee bent for stability.', 'Lift the top leg, leading with the heel and keeping the toes pointed forward.', 'Keep your hips stacked. Do not roll backward as you lift.'] },
+  { name: 'Clamshells', rx: '12 to 15 reps · 2 sets · each side', log: false, video: 'sidelying-clam.mp4',
+    cues: ['Lie on your side with your hips and knees bent, knees stacked and heels together.', 'Keeping your heels touching, lift your top knee up like a clam opening, without rolling your top hip backward.', 'Feel this in the side and back of your hip, then lower with control.'] }
+];
+
 // ---------- SECTION HELPERS ----------
-function sectionData(section) { return section === 'daily' ? dailyExercises : poolExercises; }
+function sectionData(section) { if (section === 'daily') return dailyExercises; if (section === 'pool') return poolExercises; if (section === 'mdaily') return mukthaDaily; if (section === 'mpool') return mukthaPool; return []; }
 function sectionPrefix(section) {
-  return section === 'daily' ? ('d-' + todayKey()) : ('p-r' + poolRound);
+  if (section === 'daily') return 'd-' + todayKey();
+  if (section === 'pool') return 'p-r' + poolRound;
+  if (section === 'mdaily') return 'md-' + todayKey();
+  if (section === 'mpool') return 'mp';
+  return section;
 }
 function exKey(section, idx)    { return sectionPrefix(section) + '-ex' + idx; }
 function checkKey(section, idx) { return exKey(section, idx) + '-done'; }
@@ -663,6 +711,15 @@ function renderToday() {
   updateProgress('daily');
   updateProgress('pool');
   document.getElementById('session-notes').value = hepLog['s-' + todayKey() + '-notes'] || '';
+}
+
+function renderMuktha() {
+  document.getElementById('mdaily-intro').textContent = mdailyIntro;
+  document.getElementById('mpool-intro').textContent = mpoolIntro;
+  document.getElementById('mdaily-list').innerHTML = sectionData('mdaily').map((ex, i) => exerciseCard('mdaily', i, ex)).join('');
+  document.getElementById('mpool-list').innerHTML = sectionData('mpool').map((ex, i) => exerciseCard('mpool', i, ex)).join('');
+  updateProgress('mdaily');
+  updateProgress('mpool');
 }
 
 function exerciseCard(section, idx, ex) {
@@ -713,7 +770,7 @@ function toggleCheck(section, idx) {
   updateProgress(section);
   if (section === 'daily') checkDailyComplete();
   if (section === 'pool') maybeOfferReset();
-  syncTodayHistory();
+  if (section === 'daily' || section === 'pool') syncTodayHistory();
   saveAll();
 }
 function addSet(section, idx) {
@@ -744,8 +801,11 @@ function updateProgress(section) {
   const done = doneCount(section);
   const el = document.getElementById(section + '-progress');
   if (!el) return;
-  if (section === 'daily') {
+  if (section === 'daily' || section === 'mdaily') {
     el.textContent = done + ' of ' + total + ' done today';
+    el.classList.toggle('complete', done === total && total > 0);
+  } else if (section === 'mpool') {
+    el.textContent = done + ' of ' + total + ' done';
     el.classList.toggle('complete', done === total && total > 0);
   } else {
     if (done === total && total > 0) {
